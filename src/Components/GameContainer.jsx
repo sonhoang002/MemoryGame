@@ -1,11 +1,26 @@
 import { useState } from "react";
+import ImageConnectionApi from "./ImageConnectionApi";
+import { pokemonAPIList } from "./RequiredAPI";
 
 export default function GameContainer({ addScore, resetScore }) {
   const [checkList, setCheckList] = useState([]);
+  const [divList, setDivList] = useState(pokemonAPIList);
 
-  function checkScore(clickedPic) {
-    const clickedId = clickedPic.id;
+  function shuffleArray(array) {
+    const shuffledArray = [...array];
 
+    for (let i = shuffledArray.length - 1; i > 0; i--) {
+      let j = Math.floor(Math.random() * (i + 1));
+      [shuffledArray[i], shuffledArray[j]] = [
+        shuffledArray[j],
+        shuffledArray[i],
+      ];
+    }
+
+    return shuffledArray;
+  }
+
+  function checkScore(clickedId) {
     if (checkList.includes(clickedId)) {
       resetScore();
       setCheckList([]);
@@ -13,22 +28,22 @@ export default function GameContainer({ addScore, resetScore }) {
       addScore();
       setCheckList((currentList) => [...currentList, clickedId]);
     }
+
+    setDivList((currentList) => shuffleArray(currentList));
   }
 
   return (
-    <div>
-      <div id="firstDiv" onClick={(e) => checkScore(e.currentTarget)}>
-        1
-      </div>
-      <div id="secondDiv" onClick={(e) => checkScore(e.currentTarget)}>
-        2
-      </div>
-      <div id="thirdDiv" onClick={(e) => checkScore(e.currentTarget)}>
-        3
-      </div>
-      <div id="fourthDiv" onClick={(e) => checkScore(e.currentTarget)}>
-        4
-      </div>
+    <div className="gameContainer">
+      {divList.map((divComponent) => (
+        <div
+          className="gameCard"
+          key={divComponent.id}
+          style={{ backgroundColor: divComponent.backgroundColor }}
+          onClick={() => checkScore(divComponent.id)}
+        >
+          <ImageConnectionApi id={divComponent.id}></ImageConnectionApi>
+        </div>
+      ))}
     </div>
   );
 }

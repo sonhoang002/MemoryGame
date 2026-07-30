@@ -1,7 +1,7 @@
 import { useState } from "react";
 import GameContainer from "./Components/GameContainer";
 import ScoreBoard from "./Components/ScoreBoard";
-import ImageConnectionApi from "./Components/ImageConnectionApi";
+import backgroundImage from "./assets/wp10765765-pokemon-season-1-wallpapers.jpg";
 
 function App() {
   const [score, setScore] = useState(0);
@@ -24,10 +24,19 @@ function App() {
   }
 
   return (
-    <div>
-      <ScoreBoard score={score} bestScore={bestScore} />
+    <div
+      className="app"
+      style={{
+        backgroundImage: `url(${backgroundImage})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        width: "100vw",
+        height: "100vh",
+      }}
+    >
+      <ScoreBoard className="scoreBoard" score={score} bestScore={bestScore} />
       <GameContainer addScore={addScore} resetScore={resetScore} />
-      <ImageConnectionApi></ImageConnectionApi>
     </div>
   );
 }

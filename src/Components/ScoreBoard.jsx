@@ -3,7 +3,7 @@ export default function ScoreBoard({ score, bestScore }) {
 
   // bestScore = bestScore < score ? score : bestScore;
   return (
-    <div>
+    <div className="scoreBoard">
       <div className="scoreDiv">Score: {score}</div>
       <div className="bestScoreDiv">Best Score: {bestScore}</div>
     </div>

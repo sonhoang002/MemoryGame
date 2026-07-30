@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
-const imageUrl = "https://pokeapi.co/api/v2/pokemon/";
-const cachedKey = "pokemon-ditto";
+import { pokemonAPIList } from "./RequiredAPI";
 
-export default function ImageConnectionApi() {
+export default function ImageConnectionApi({ id }) {
+  let pokemon = pokemonAPIList[id];
   const [img, setImg] = useState();
 
   useEffect(() => {
+    if (!pokemon) {
+      return;
+    }
+
     async function fetchImage() {
-      const cachedPokemon = localStorage.getItem(cachedKey);
+      const cachedPokemon = localStorage.getItem(pokemon.cachedKey);
 
       if (cachedPokemon) {
         const data = JSON.parse(cachedPokemon);
@@ -16,7 +20,7 @@ export default function ImageConnectionApi() {
       }
 
       try {
-        const res = await fetch(imageUrl + "ditto");
+        const res = await fetch(pokemon.pokemonURL);
 
         if (!res.ok) {
           throw new Error("Could not fetch Pokémon");
@@ -24,19 +28,20 @@ export default function ImageConnectionApi() {
 
         const data = await res.json();
 
+        localStorage.setItem(pokemon.cachedKey, JSON.stringify(data));
         setImg(data.sprites.front_default);
-        localStorage.setItem(cachedKey, JSON.stringify(data));
       } catch (error) {
         console.error(error);
       }
     }
 
     fetchImage();
-  }, []);
+  }, [pokemon]);
 
   return (
     <>
-      <img src={img} alt="ditto" />
+      <img src={img} alt={pokemon.cachedKey} />
+      <div className="pokemonDivName">{pokemon.cachedKey}</div>
     </>
   );
 }
